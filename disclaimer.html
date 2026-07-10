@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Disclaimer | Vision IQ</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --ink:#1E1B4B;
+    --ink-soft:#4C4A73;
+    --paper:#FAF9F6;
+    --card:#FFFFFF;
+    --line:#E4E1F5;
+    --indigo:#4338CA;
+    --indigo-deep:#312E81;
+    --blue:#2563EB;
+    --amber:#B45309;
+    --amber-bg:#FEF3E2;
+    --amber-line:#FBD9A5;
+    --mono:'IBM Plex Mono', monospace;
+    --serif:'Fraunces', serif;
+    --sans:'Inter', sans-serif;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:var(--sans);
+    background:var(--paper);
+    color:var(--ink-soft);
+    margin:0;
+  }
+
+  ::selection{background:#C7D2FE;}
+
+  /* HERO */
+  .hero{
+    position:relative;
+    background:linear-gradient(150deg,var(--indigo-deep) 0%, var(--indigo) 55%, var(--blue) 100%);
+    color:#EEF0FF;
+    padding:100px 24px 90px;
+    overflow:hidden;
+  }
+  .hero::before{
+    content:"";
+    position:absolute; inset:0;
+    background-image:
+      repeating-linear-gradient(90deg, rgba(255,255,255,.05) 0px, rgba(255,255,255,.05) 1px, transparent 1px, transparent 84px);
+    opacity:.5;
+  }
+  .hero-inner{position:relative; max-width:900px; margin:0 auto; text-align:center;}
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:10px;
+    font-family:var(--mono); font-size:12.5px; letter-spacing:.14em; text-transform:uppercase;
+    color:#C7D2FE; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.18);
+    padding:7px 16px; border-radius:100px; margin-bottom:28px;
+  }
+  .eyebrow .dot{width:6px; height:6px; border-radius:50%; background:#93C5FD;}
+  h1.title{
+    font-family:var(--serif); font-weight:600; font-size:clamp(42px,6vw,64px);
+    line-height:1.05; margin:0 0 22px; color:#fff; letter-spacing:-0.01em;
+  }
+  .hero p.lede{
+    font-size:18px; line-height:1.7; color:#DCE1FF; max-width:620px; margin:0 auto;
+  }
+  .hero-meta{
+    margin-top:40px; display:flex; justify-content:center; gap:28px; flex-wrap:wrap;
+    font-family:var(--mono); font-size:12.5px; color:#B9C0F5;
+  }
+  .hero-meta strong{color:#fff; font-weight:500;}
+
+  /* LAYOUT */
+  .layout{
+    max-width:1180px; margin:-52px auto 0; padding:0 24px 100px;
+    display:grid; grid-template-columns:260px 1fr; gap:48px;
+    align-items:start;
+  }
+  @media (max-width:860px){ .layout{grid-template-columns:1fr;} }
+
+  /* TOC */
+  .toc{
+    position:sticky; top:28px;
+    background:var(--card); border:1px solid var(--line); border-radius:18px;
+    padding:26px 22px; box-shadow:0 12px 30px -18px rgba(49,46,129,.25);
+  }
+  .toc-label{
+    font-family:var(--mono); font-size:11px; letter-spacing:.12em; text-transform:uppercase;
+    color:#8B87B5; margin-bottom:14px; display:block;
+  }
+  .toc ol{list-style:none; margin:0; padding:0; counter-reset:toc;}
+  .toc li{counter-increment:toc; margin-bottom:3px;}
+  .toc a{
+    display:flex; gap:10px; align-items:baseline;
+    font-size:13.5px; color:var(--ink-soft); text-decoration:none;
+    padding:8px 10px; border-radius:9px; line-height:1.35;
+    transition:background .15s ease, color .15s ease;
+  }
+  .toc a:hover{background:#EEF0FE; color:var(--indigo-deep);}
+  .toc a::before{
+    content:counter(toc,decimal-leading-zero);
+    font-family:var(--mono); font-size:11px; color:#A5A2D6; flex-shrink:0; padding-top:1px;
+  }
+
+  /* CARD / CONTENT */
+  .content-card{
+    background:var(--card); border:1px solid var(--line); border-radius:22px;
+    box-shadow:0 24px 60px -30px rgba(49,46,129,.28);
+    padding:56px 56px 44px;
+  }
+  @media (max-width:640px){ .content-card{padding:34px 22px 28px;} }
+
+  section.clause{
+    padding:34px 0; border-bottom:1px solid var(--line); scroll-margin-top:28px;
+  }
+  section.clause:first-child{padding-top:0;}
+  section.clause:last-of-type{border-bottom:none;}
+
+  .clause-head{display:flex; align-items:baseline; gap:14px; margin-bottom:14px;}
+  .clause-num{
+    font-family:var(--mono); font-size:14px; color:var(--indigo); font-weight:600;
+    background:#EEF0FE; border:1px solid #DCE1FA; padding:2px 9px; border-radius:7px;
+  }
+  h2.clause-title{
+    font-family:var(--serif); font-weight:600; font-size:24px; color:var(--ink); margin:0;
+  }
+  .clause p{
+    font-size:15.5px; line-height:1.8; margin:0 0 12px; color:var(--ink-soft);
+  }
+  .clause p:last-child{margin-bottom:0;}
+  .clause ul{margin:10px 0 14px; padding-left:20px;}
+  .clause li{font-size:15.5px; line-height:1.75; color:var(--ink-soft); margin-bottom:6px;}
+
+  .callout{
+    display:flex; gap:14px; background:var(--amber-bg); border:1px solid var(--amber-line);
+    border-radius:14px; padding:16px 18px; margin-top:16px;
+  }
+  .callout .mark{
+    font-family:var(--serif); font-weight:700; color:var(--amber); font-size:18px; flex-shrink:0;
+  }
+  .callout p{font-size:14px; color:#8A4F0C; margin:0; line-height:1.65;}
+
+  /* CONTACT */
+  .contact{
+    margin-top:14px; background:linear-gradient(135deg,#EEF0FE,#F5F0FF);
+    border:1px solid var(--line); border-radius:18px; padding:34px;
+  }
+  .contact h2{font-family:var(--serif); font-size:26px; color:var(--indigo-deep); margin:0 0 8px;}
+  .contact p.sub{font-size:14.5px; color:var(--ink-soft); margin:0 0 20px;}
+  .contact-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:16px;}
+  .contact-item{
+    background:rgba(255,255,255,.7); border:1px solid var(--line); border-radius:12px; padding:14px 16px;
+  }
+  .contact-item span{
+    display:block; font-family:var(--mono); font-size:11px; letter-spacing:.08em; text-transform:uppercase;
+    color:#8B87B5; margin-bottom:5px;
+  }
+  .contact-item strong{font-size:14.5px; color:var(--ink); font-weight:600;}
+
+  .footer-note{
+    max-width:1180px; margin:36px auto 0; padding:0 24px 40px;
+    display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap;
+    font-size:13px; color:#8B87B5;
+  }
+
+  footer.site{
+    background:var(--indigo-deep); color:#C7D2FE; padding:38px 24px;
+  }
+  .footer-inner{
+    max-width:1180px; margin:0 auto; display:flex; justify-content:space-between;
+    align-items:center; flex-wrap:wrap; gap:16px; font-size:13.5px;
+  }
+  .footer-inner a{color:#DCE1FF; text-decoration:none; margin-left:22px;}
+  .footer-inner a:hover{color:#fff;}
+</style>
+</head>
+
+<body>
+
+<section class="hero">
+  <div class="hero-inner">
+    <span class="eyebrow"><span class="dot"></span>Legal · Vision IQ EdTech</span>
+    <h1 class="title">Disclaimer</h1>
+    <p class="lede">
+      Please read this page carefully before using the Vision IQ website, learning
+      platform, courses, and educational services. By accessing or using any part
+      of Vision IQ, you agree to the terms set out below.
+    </p>
+    <div class="hero-meta">
+      <span>Effective date&nbsp; <strong>09 July 2026</strong></span>
+      <span>Applies to&nbsp; <strong>All users of thevisioniq.in</strong></span>
+      <span>Governing law&nbsp; <strong>India</strong></span>
+    </div>
+  </div>
+</section>
+
+<div class="layout">
+
+  <!-- TOC -->
+  <nav class="toc">
+    <span class="toc-label">On this page</span>
+    <ol>
+      <li><a href="#general">General information</a></li>
+      <li><a href="#eligibility">Eligibility & accounts</a></li>
+      <li><a href="#academic">Academic performance</a></li>
+      <li><a href="#conduct">User conduct</a></li>
+      <li><a href="#courses">Course access & changes</a></li>
+      <li><a href="#thirdparty">Third-party resources</a></li>
+      <li><a href="#technical">Technical availability</a></li>
+      <li><a href="#fees">Fees & payments</a></li>
+      <li><a href="#ip">Intellectual property</a></li>
+      <li><a href="#ugc">User-generated content</a></li>
+      <li><a href="#risk">Assumption of risk</a></li>
+      <li><a href="#indemnity">Indemnification</a></li>
+      <li><a href="#liability">Limitation of liability</a></li>
+      <li><a href="#force">Force majeure</a></li>
+      <li><a href="#law">Governing law & disputes</a></li>
+      <li><a href="#general2">Severability & entire agreement</a></li>
+      <li><a href="#changes">Changes to this disclaimer</a></li>
+      <li><a href="#contact">Contact us</a></li>
+    </ol>
+  </nav>
+
+  <main class="content-card">
+
+    <section class="clause" id="general">
+      <div class="clause-head"><span class="clause-num">01</span><h2 class="clause-title">General information</h2></div>
+      <p>All content available on Vision IQ, including courses, videos, notes, practice sheets, blogs, sample papers, mock tests, and other educational resources ("Content"), is provided solely for learning and informational purposes.</p>
+      <p>While we strive to keep Content accurate, current, and well-researched, Vision IQ makes no representation or warranty, express or implied, regarding its completeness, accuracy, reliability, suitability, or availability. Content is not a substitute for professional, academic, career, or admissions counselling, and should not be relied upon as such.</p>
+    </section>
+
+    <section class="clause" id="eligibility">
+      <div class="clause-head"><span class="clause-num">02</span><h2 class="clause-title">Eligibility & accounts</h2></div>
+      <p>Our services are intended for students, parents/guardians, and educators. Where a user is a minor, it is the responsibility of a parent or legal guardian to review these terms and supervise the minor's use of the platform; enrolment by or on behalf of a minor constitutes acceptance of these terms by the parent or guardian.</p>
+      <p>Users are responsible for providing accurate registration information and for maintaining the confidentiality of their login credentials. Vision IQ is not liable for any loss arising from unauthorized use of an account that results from the user's failure to safeguard their credentials.</p>
+    </section>
+
+    <section class="clause" id="academic">
+      <div class="clause-head"><span class="clause-num">03</span><h2 class="clause-title">Academic performance</h2></div>
+      <p>Student success depends on numerous factors including individual effort, attendance, consistency, prior knowledge, aptitude, and examination-day performance, many of which are outside Vision IQ's control.</p>
+      <p>Vision IQ does not guarantee specific marks, ranks, grades, college or institute admissions, scholarships, or any other examination or career outcome. Testimonials, reviews, and success stories published on our platform represent individual experiences and should not be interpreted as a promise or guarantee of similar results for any other user.</p>
+    </section>
+
+    <section class="clause" id="conduct">
+      <div class="clause-head"><span class="clause-num">04</span><h2 class="clause-title">User conduct</h2></div>
+      <p>By using Vision IQ, users agree not to:</p>
+      <ul>
+        <li>Share, resell, sub-license, or provide account access to unauthorized third parties;</li>
+        <li>Use the platform for any unlawful purpose or in a way that infringes the rights of others;</li>
+        <li>Upload or transmit malicious code, or attempt to interfere with the platform's security or normal operation;</li>
+        <li>Misrepresent their identity or impersonate any person or entity while using our services.</li>
+      </ul>
+      <p>Vision IQ reserves the right to suspend or terminate access, without refund, for any user found to be in breach of these conditions.</p>
+    </section>
+
+    <section class="clause" id="courses">
+      <div class="clause-head"><span class="clause-num">05</span><h2 class="clause-title">Course access & changes</h2></div>
+      <p>Vision IQ may, at its discretion, modify, update, discontinue, or restructure any course, batch, faculty allocation, syllabus, or feature at any time, with or without prior notice, to maintain or improve the quality of instruction.</p>
+      <p>Access to recorded content, live classes, or downloadable material may be time-bound and is provided strictly in accordance with the specific plan purchased by the user.</p>
+    </section>
+
+    <section class="clause" id="thirdparty">
+      <div class="clause-head"><span class="clause-num">06</span><h2 class="clause-title">Third-party resources</h2></div>
+      <p>Our website and platform may contain links to third-party websites, educational resources, payment gateways, or social media platforms. These are provided for convenience only and do not imply endorsement.</p>
+      <p>Vision IQ is not responsible for the availability, content, security, accuracy, or privacy practices of any third-party service, including payment processors. Users access such services at their own discretion and are encouraged to review the applicable third party's own terms and privacy policy.</p>
+    </section>
+
+    <section class="clause" id="technical">
+      <div class="clause-head"><span class="clause-num">07</span><h2 class="clause-title">Technical availability</h2></div>
+      <p>We make every reasonable effort to keep the Vision IQ website and platform available without interruption. However, the platform, and all Content, is provided on an <strong>"as is"</strong> and <strong>"as available"</strong> basis, without warranties of any kind, whether express or implied, including warranties of merchantability, fitness for a particular purpose, or non-infringement.</p>
+      <p>Vision IQ shall not be held liable for temporary downtime, data loss, or disruption caused by scheduled maintenance, technical failure, internet connectivity issues, third-party server outages, cyber-attacks, or any circumstance beyond our reasonable control.</p>
+    </section>
+
+    <section class="clause" id="fees">
+      <div class="clause-head"><span class="clause-num">08</span><h2 class="clause-title">Fees & payments</h2></div>
+      <p>All fees, pricing, offers, scholarships, discount codes, and promotional campaigns are indicative at the time of publication and are subject to change without prior notice.</p>
+      <p>Payments made towards courses or services are governed exclusively by our official Refund Policy. Vision IQ is not responsible for transaction failures, delays, or charges levied by banks, payment gateways, or wallet providers.</p>
+    </section>
+
+    <section class="clause" id="ip">
+      <div class="clause-head"><span class="clause-num">09</span><h2 class="clause-title">Intellectual property</h2></div>
+      <p>All Content, videos, designs, graphics, logos, notes, question banks, PDFs, website layouts, branding, and study materials are the intellectual property of Vision IQ EdTech, unless otherwise stated or attributed.</p>
+      <p>Unauthorized copying, screen-recording, redistribution, resale, public posting, or commercial use of any Content is strictly prohibited and may result in immediate termination of access and legal action, including claims for damages, under applicable copyright and intellectual property law.</p>
+      <div class="callout">
+        <span class="mark">!</span>
+        <p>Enrolment grants users a personal, non-transferable, revocable licence to access Content for individual learning use only. No ownership rights are transferred.</p>
+      </div>
+    </section>
+
+    <section class="clause" id="ugc">
+      <div class="clause-head"><span class="clause-num">10</span><h2 class="clause-title">User-generated content</h2></div>
+      <p>Where the platform allows users to post comments, doubts, forum replies, reviews, or other content ("User Content"), users remain responsible for what they post and confirm they have the right to share it.</p>
+      <p>By submitting User Content, users grant Vision IQ a non-exclusive, royalty-free, worldwide licence to use, reproduce, and display that content for the purpose of operating and promoting the platform. Vision IQ reserves the right to remove any User Content that is unlawful, offensive, or in breach of these terms.</p>
+    </section>
+
+    <section class="clause" id="risk">
+      <div class="clause-head"><span class="clause-num">11</span><h2 class="clause-title">Assumption of risk</h2></div>
+      <p>Online learning depends on factors such as the user's internet connectivity, device compatibility, and browser configuration. Users acknowledge and accept these dependencies when choosing to learn through a digital platform, and agree that Vision IQ is not responsible for learning disruption caused by such external factors.</p>
+    </section>
+
+    <section class="clause" id="indemnity">
+      <div class="clause-head"><span class="clause-num">12</span><h2 class="clause-title">Indemnification</h2></div>
+      <p>Users agree to indemnify and hold harmless Vision IQ EdTech, its founders, employees, faculty, and affiliates from and against any claims, liabilities, damages, losses, and expenses, including reasonable legal fees, arising out of or in any way connected with their misuse of the platform, breach of these terms, or violation of any applicable law or third-party right.</p>
+    </section>
+
+    <section class="clause" id="liability">
+      <div class="clause-head"><span class="clause-num">13</span><h2 class="clause-title">Limitation of liability</h2></div>
+      <p>To the maximum extent permitted by law, Vision IQ shall not be liable for any direct, indirect, incidental, consequential, special, or exemplary damages arising from the use of, or inability to use, our website, Content, or services — including but not limited to loss of data, loss of opportunity, or academic outcome.</p>
+      <p>Where liability cannot be excluded under applicable law, Vision IQ's total aggregate liability to a user, for any claim arising out of or relating to the services, shall not exceed the amount actually paid by that user to Vision IQ for the specific course or service giving rise to the claim.</p>
+    </section>
+
+    <section class="clause" id="force">
+      <div class="clause-head"><span class="clause-num">14</span><h2 class="clause-title">Force majeure</h2></div>
+      <p>Vision IQ shall not be held responsible for any failure or delay in performance caused by events beyond its reasonable control, including natural disasters, government action, internet or power infrastructure failure, strikes, pandemics, or other circumstances of a similar nature.</p>
+    </section>
+
+    <section class="clause" id="law">
+      <div class="clause-head"><span class="clause-num">15</span><h2 class="clause-title">Governing law & disputes</h2></div>
+      <p>This Disclaimer and any dispute arising out of or in connection with it shall be governed by and construed in accordance with the laws of India. Subject to applicable law, the courts at Delhi shall have exclusive jurisdiction over any disputes arising hereunder.</p>
+      <p>Users are encouraged to first raise any concern with our support team so that it may be resolved amicably before pursuing formal proceedings.</p>
+    </section>
+
+    <section class="clause" id="general2">
+      <div class="clause-head"><span class="clause-num">16</span><h2 class="clause-title">Severability & entire agreement</h2></div>
+      <p>If any provision of this Disclaimer is found to be invalid or unenforceable by a court of competent jurisdiction, that provision shall be limited or eliminated to the minimum extent necessary, and the remaining provisions shall continue in full force and effect.</p>
+      <p>This Disclaimer, together with our Privacy Policy, Terms & Conditions, and Refund Policy, constitutes the entire agreement between the user and Vision IQ EdTech regarding the subject matter herein.</p>
+    </section>
+
+    <section class="clause" id="changes">
+      <div class="clause-head"><span class="clause-num">17</span><h2 class="clause-title">Changes to this disclaimer</h2></div>
+      <p>Vision IQ reserves the right to modify this Disclaimer at any time. Updated versions become effective immediately upon publication on this website. Users are encouraged to review this page periodically to stay informed of any changes.</p>
+    </section>
+
+    <section id="contact" class="contact">
+      <h2>Contact us</h2>
+      <p class="sub">Questions regarding this Disclaimer are welcome — reach us through any of the channels below.</p>
+      <div class="contact-grid">
+        <div class="contact-item"><span>Email</span><strong>support@thevisioniq.in</strong></div>
+        <div class="contact-item"><span>Phone</span><strong>+91 81029 05941</strong></div>
+        <div class="contact-item"><span>Office hours</span><strong>Mon – Sat, 9 AM – 8 PM</strong></div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<div class="footer-note">
+  <span>Effective Date: 09 July 2026</span>
+  <span>© 2026 Vision IQ EdTech. All Rights Reserved.</span>
+</div>
+
+<footer class="site">
+  <div class="footer-inner">
+    <span>© 2026 Vision IQ EdTech</span>
+    <nav>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="term.html">Terms & Conditions</a>
+      <a href="refund.html">Refund Policy</a>
+    </nav>
+  </div>
+</footer>
+
+</body>
+</html>

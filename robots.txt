@@ -1,0 +1,27 @@
+# ==========================================
+# Vision IQ Robots.txt
+# https://thevisioniq.in
+# ==========================================
+
+User-agent: *
+Allow: /
+
+# Block system files
+Disallow: /cgi-bin/
+Disallow: /tmp/
+Disallow: /private/
+Disallow: /.git/
+Disallow: /.env/
+Disallow: /node_modules/
+Disallow: /vendor/
+
+# Optional: Block internal pages if needed
+# Disallow: /admin/
+# Disallow: /dashboard/
+# Disallow: /login/
+
+# Sitemap
+Sitemap: https://thevisioniq.in/sitemap.xml
+
+# Preferred Host
+Host: https://thevisioniq.in

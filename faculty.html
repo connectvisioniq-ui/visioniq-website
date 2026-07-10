@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Faculty Spotlight | Vision IQ</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Google Fonts: Geist for UI, JetBrains Mono for metadata -->
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Config -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                "error-container": "#ffdad6",
+                "surface": "#f7f9fb",
+                "on-surface-variant": "#45464d",
+                "surface-container-lowest": "#ffffff",
+                "on-surface": "#191c1e",
+                "inverse-surface": "#2d3133",
+                "on-primary-container": "#7c839b",
+                "on-error-container": "#93000a",
+                "primary": "#000000",
+                "on-secondary-fixed-variant": "#3323cc",
+                "secondary-fixed": "#e2dfff",
+                "on-error": "#ffffff",
+                "primary-fixed": "#dae2fd",
+                "inverse-on-surface": "#eff1f3",
+                "on-secondary": "#ffffff",
+                "primary-fixed-dim": "#bec6e0",
+                "outline": "#76777d",
+                "outline-variant": "#c6c6cd",
+                "secondary-fixed-dim": "#c3c0ff",
+                "on-primary-fixed-variant": "#3f465c",
+                "on-background": "#191c1e",
+                "on-primary-fixed": "#131b2e",
+                "surface-variant": "#e0e3e5",
+                "on-tertiary-container": "#0090a9",
+                "error": "#ba1a1a",
+                "surface-dim": "#d8dadc",
+                "on-tertiary-fixed": "#001f26",
+                "surface-bright": "#f7f9fb",
+                "on-secondary-fixed": "#0f0069",
+                "secondary-container": "#645efb",
+                "surface-container-highest": "#e0e3e5",
+                "primary-container": "#131b2e",
+                "tertiary-fixed-dim": "#4cd7f6",
+                "secondary": "#4b41e1",
+                "surface-tint": "#565e74",
+                "tertiary": "#000000",
+                "tertiary-container": "#001f26",
+                "on-secondary-container": "#fffbff",
+                "surface-container-low": "#f2f4f6",
+                "on-primary": "#ffffff",
+                "surface-container": "#eceef0",
+                "on-tertiary": "#ffffff",
+                "surface-container-high": "#e6e8ea",
+                "tertiary-fixed": "#acedff",
+                "on-tertiary-fixed-variant": "#004e5c",
+                "inverse-primary": "#bec6e0",
+                "background": "#f7f9fb"
+            },
+            "borderRadius": {
+                "DEFAULT": "0.125rem",
+                "lg": "0.25rem",
+                "xl": "0.5rem",
+                "full": "0.75rem"
+            },
+            "spacing": {
+                "xl": "4rem",
+                "sm": "1rem",
+                "lg": "2.5rem",
+                "margin_mobile": "16px",
+                "gutter": "24px",
+                "unit": "4px",
+                "md": "1.5rem",
+                "xs": "0.5rem",
+                "container_max": "1280px"
+            },
+            "fontFamily": {
+                "display": ["Geist"],
+                "headline-lg-mobile": ["Geist"],
+                "label-sm": ["Geist"],
+                "body-lg": ["Geist"],
+                "body-md": ["Geist"],
+                "mono": ["jetbrainsMono"],
+                "headline-md": ["Geist"],
+                "headline-lg": ["Geist"]
+            },
+            "fontSize": {
+                "display": ["64px", {"lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "600"}],
+                "headline-lg-mobile": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                "label-sm": ["14px", {"lineHeight": "1", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                "body-lg": ["18px", {"lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400"}],
+                "body-md": ["16px", {"lineHeight": "1.5", "letterSpacing": "0", "fontWeight": "400"}],
+                "mono": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                "headline-md": ["24px", {"lineHeight": "1.4", "letterSpacing": "-0.01em", "fontWeight": "500"}],
+                "headline-lg": ["40px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600"}]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        body {
+            background-color: #f7f9fb;
+            color: #191c1e;
+            -webkit-font-smoothing: antialiased;
+            scroll-behavior: smooth;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        /* Animations */
+        @keyframes hero-up {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        .animate-hero { animation: hero-up 1.2s ease-out forwards; }
+
+        .faculty-photo-container img {
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .faculty-photo-container:hover img {
+            transform: scale(1.05);
+        }
+
+        .hover-lift {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .hover-lift:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px -5px rgba(75, 65, 225, 0.1);
+        }
+
+        .animated-gradient-cta {
+            background: linear-gradient(-45deg, #131b2e, #4b41e1, #131b2e, #3323cc);
+            background-size: 400% 400%;
+            animation: gradient-shift 15s ease infinite;
+        }
+        @keyframes gradient-shift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Connector line between Teaching Philosophy steps.
+           Animates its width in once the section scrolls into view
+           (previously this class existed in CSS but was never applied
+           to any element, so the animation never ran). */
+        .timeline-line {
+            width: 0;
+            transition: width 1s ease-in-out;
+        }
+        .timeline-container.active .timeline-line {
+            width: 100%;
+        }
+
+        .step-card:hover .step-icon {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        /* Footer polish */
+        .footer-social-icon {
+            transition: transform 0.25s ease, background-color 0.25s ease, color 0.25s ease;
+        }
+        .footer-social-icon:hover {
+            transform: translateY(-3px);
+        }
+        .footer-stat-card {
+            transition: transform 0.25s ease, border-color 0.25s ease;
+        }
+        .footer-stat-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(75, 65, 225, 0.4);
+        }
+    </style>
+<header class="fixed top-0 w-full z-50 bg-white/90 backdrop-blur-md border-b border-gray-200 shadow-sm">
+    <div class="max-w-7xl mx-auto h-20 px-6 flex items-center justify-between">
+
+        <!-- Logo -->
+        <a href="index.html" class="flex items-center gap-3">
+            <img src="WhatsApp Image 2026-07-09 at 08.21.05.jpeg"
+                 alt="Vision IQ"
+                 class="h-10 w-auto">
+
+            <span class="text-2xl font-bold text-black whitespace-nowrap">
+                Vision IQ
+            </span>
+        </a>
+
+        <!-- Navigation -->
+        <nav class="hidden md:flex items-center gap-10 text-[17px] font-medium">
+            <a href="index.html">Home</a>
+            <a href="course.html">Courses</a>
+            <a href="faculty.html" class="text-indigo-600 border-b-2 border-indigo-600 pb-1">Faculty</a>
+            <a href="resource.html">Resources</a>
+            <a href="about.html">About</a>
+            <a href="support.html">Support</a>
+        </nav>
+
+        <!-- Button -->
+        <a href="https://forms.gle/RWPNeb6BnvNHCu7G7"
+           class="hidden lg:flex items-center bg-black text-white px-6 py-2 rounded-xl font-semibold hover:bg-gray-900">
+            Enroll Now
+        </a>
+
+        <!-- Mobile -->
+        <button
+            class="md:hidden p-2 rounded-lg hover:bg-gray-100"
+            onclick="toggleDrawer()"
+            aria-label="Open Menu">
+
+            <span class="material-symbols-outlined text-3xl">
+                menu
+            </span>
+
+        </button>
+
+    </div>
+    <link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</header>
+<!-- Sidebar / Drawer Mobile -->
+<div class="fixed inset-0 bg-black/20 z-[60] hidden" id="drawer-overlay" onclick="toggleDrawer()"></div>
+<aside class="fixed right-0 top-0 h-full w-3/4 max-w-xs bg-surface shadow-2xl z-[70] transform translate-x-full transition-transform duration-300 ease-in-out flex flex-col" id="main-drawer">
+
+    <!-- Header -->
+    <div class="flex items-center justify-between p-6 border-b border-outline-variant/30">
+        <span class="font-display text-headline-md text-primary font-bold">Vision IQ Menu</span>
+        <button class="p-2 text-on-surface-variant hover:bg-surface-container rounded-lg transition-colors" onclick="toggleDrawer()" aria-label="Close menu">
+            <span class="material-symbols-outlined text-2xl">close</span>
+        </button>
+    </div>
+
+    <!-- Nav Links -->
+    <nav class="flex-1 overflow-y-auto py-4 px-6 flex flex-col">
+        <a href="index.html" class="flex items-center gap-4 py-4 text-on-surface-variant hover:text-secondary transition-all">
+            <i class="fas fa-graduation-cap text-xl w-6 text-center"></i>
+            <span class="font-medium text-base">Home</span>
+        </a>
+        <a href="course.html" class="flex items-center gap-4 py-4 text-on-surface-variant hover:text-secondary transition-all">
+            <i class="fas fa-graduation-cap text-xl w-6 text-center"></i>
+            <span class="font-medium text-base">Courses</span>
+        </a>
+        <a href="faculty.html" class="flex items-center gap-4 py-4 text-secondary font-bold transition-all">
+            <i class="fas fa-user-friends text-xl w-6 text-center"></i>
+            <span class="font-medium text-base">Faculty</span>
+        </a>
+        <a href="resource.html" class="flex items-center gap-4 py-4 text-on-surface-variant hover:text-secondary transition-all">
+            <i class="fas fa-clipboard-list text-xl w-6 text-center"></i>
+            <span class="font-medium text-base">Resources</span>
+        </a>
+        <a href="about.html" class="flex items-center gap-4 py-4 text-on-surface-variant hover:text-secondary transition-all">
+            <i class="fas fa-info-circle text-xl w-6 text-center"></i>
+            <span class="font-medium text-base">About</span>
+        </a>
+        <a href="support.html" class="flex items-center gap-4 py-4 text-on-surface-variant hover:text-secondary transition-all">
+            <i class="fas fa-headset text-xl w-6 text-center"></i>
+            <span class="font-medium text-base">Support</span>
+        </a>
+    </nav>
+
+    <!-- Enroll Button -->
+    <div class="p-6 border-t border-outline-variant/30">
+        <a href="https://forms.gle/RWPNeb6BnvNHCu7G7"
+           target="_blank"
+           class="w-full bg-primary text-white py-4 rounded-full font-bold shadow-lg active:scale-95 transition-all flex items-center justify-center">
+            Enroll Now
+        </a>
+    </div>
+</aside>
+<main class="pt-32 pb-xl">
+<!-- Hero Section -->
+<section class="max-w-container_max mx-auto px-margin_mobile md:px-lg mb-xl animate-hero">
+<div class="max-w-4xl">
+<div class="inline-flex items-center gap-xs px-xs py-1 rounded-full bg-secondary-fixed/30 text-secondary mb-md">
+<span class="font-mono text-[10px] uppercase tracking-widest font-bold">Faculty Spotlight</span>
+</div>
+<h1 class="font-display text-headline-lg-mobile md:text-headline-lg mb-md leading-tight">Meet Your Mathematics Mentor</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-3xl">At Vision IQ, every lesson is designed to build confidence, strengthen concepts, and help students succeed in Mathematics. Learn directly from Amrit Sir, who has over 7 years + of teaching experience guiding students from Classes 9–12.</p>
+</div>
+</section>
+<!-- Faculty Card Section -->
+<section class="max-w-container_max mx-auto px-margin_mobile md:px-lg mb-xl reveal">
+<div class="bg-white border border-outline-variant/50 rounded-xl overflow-hidden shadow-sm">
+<div class="grid grid-cols-1 lg:grid-cols-12">
+<!-- Profile Image Column -->
+<div class="lg:col-span-5 relative aspect-square lg:aspect-auto min-h-[400px] faculty-photo-container">
+<img alt="Professional portrait of Amrit Sir, a mathematics educator with a confident and friendly expression, in a modern educational setting." class="absolute inset-0 w-full h-full object-cover" src="WhatsApp Image 2026-07-08 at 10.07.39.jpeg"/>
+<div class="absolute bottom-md left-md flex flex-wrap gap-xs pr-md">
+<span class="bg-primary/90 backdrop-blur-sm text-on-primary px-xs py-1 text-[11px] font-mono rounded-full">CLASSES 9–12</span>
+<span class="bg-primary/90 backdrop-blur-sm text-on-primary px-xs py-1 text-[11px] font-mono rounded-full">EST. 2019</span>
+</div>
+</div>
+<!-- Info Column -->
+<div class="lg:col-span-7 p-lg md:p-xl flex flex-col justify-center">
+<span class="font-mono text-xs text-secondary mb-xs uppercase tracking-widest font-bold">Founder Faculty • Mathematics</span>
+<h2 class="font-display text-headline-lg-mobile md:text-headline-md mb-xs">AMRIT SIR</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mb-lg leading-relaxed">Mathematics isn't about memorizing formulas—it's about understanding patterns, developing logical thinking, and solving problems with confidence. Amrit Sir believes every student can improve with the right guidance, regular practice, and a structured learning approach. His classes focus on building strong fundamentals while preparing students for school examinations and future academic challenges.</p>
+<!-- Expertise Cards -->
+<div class="mb-lg">
+<h4 class="font-mono text-[10px] uppercase text-outline mb-md tracking-widest">Core Expertise</h4>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-sm">
+<div class="p-sm bg-surface-container-lowest border border-outline-variant/30 rounded-lg hover-lift">
+<p class="text-xs font-bold mb-1">CBSE , ICSE , CAMBRIDGE Mathematics</p>
+<p class="text-[11px] text-on-surface-variant leading-tight">Complete syllabus coverage with conceptual clarity.</p>
+</div>
+<div class="p-sm bg-surface-container-lowest border border-outline-variant/30 rounded-lg hover-lift">
+<p class="text-xs font-bold mb-1">Board Examination Preparation</p>
+<p class="text-[11px] text-on-surface-variant leading-tight">Focused revision and exam-oriented practice.</p>
+</div>
+<div class="p-sm bg-surface-container-lowest border border-outline-variant/30 rounded-lg hover-lift">
+<p class="text-xs font-bold mb-1">Concept-Based Learning</p>
+<p class="text-[11px] text-on-surface-variant leading-tight">Understanding before memorization.</p>
+</div>
+<div class="p-sm bg-surface-container-lowest border border-outline-variant/30 rounded-lg hover-lift">
+<p class="text-xs font-bold mb-1">Weekly Assessments</p>
+<p class="text-[11px] text-on-surface-variant leading-tight">Track progress consistently.</p>
+</div>
+<div class="p-sm bg-surface-container-lowest border border-outline-variant/30 rounded-lg hover-lift">
+<p class="text-xs font-bold mb-1">Personalized Guidance</p>
+<p class="text-[11px] text-on-surface-variant leading-tight">Individual attention for every learner.</p>
+</div>
+<div class="p-sm bg-surface-container-lowest border border-outline-variant/30 rounded-lg hover-lift">
+<p class="text-xs font-bold mb-1">Doubt Resolution</p>
+<p class="text-[11px] text-on-surface-variant leading-tight">Regular doubt-solving sessions.</p>
+</div>
+</div>
+</div>
+<div class="flex flex-col sm:flex-row gap-md items-start sm:items-center">
+    <a href="https://forms.gle/RWPNeb6BnvNHCu7G7"
+       target="_blank"
+       rel="noopener noreferrer"
+       class="bg-secondary text-on-secondary px-lg py-md rounded-full font-label-sm text-label-sm hover:shadow-lg transition-all active:scale-95 inline-flex items-center justify-center">
+        Enroll Now
+    </a>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Achievement Statistics -->
+<section class="max-w-container_max mx-auto px-margin_mobile md:px-lg mb-xl reveal">
+<div class="grid grid-cols-2 md:grid-cols-4 gap-md">
+<div class="bg-white p-md rounded-xl border border-outline-variant/30 text-center hover-lift">
+<p class="text-headline-md font-bold text-secondary mb-1"><span class="counter" data-target="7">0</span>+</p>
+<p class="text-[11px] font-mono uppercase text-outline">7 Years Experience</p>
+</div>
+<div class="bg-white p-md rounded-xl border border-outline-variant/30 text-center hover-lift">
+<p class="text-headline-md font-bold text-secondary mb-1">9–12</p>
+<p class="text-[11px] font-mono uppercase text-outline">Classes Covered</p>
+</div>
+<div class="bg-white p-md rounded-xl border border-outline-variant/30 text-center hover-lift">
+<p class="text-headline-md font-bold text-secondary mb-1">Online</p>
+<p class="text-[11px] font-mono uppercase text-outline">&amp; Home Tuition</p>
+</div>
+<div class="bg-white p-md rounded-xl border border-outline-variant/30 text-center hover-lift">
+<p class="text-headline-md font-bold text-secondary mb-1">100%</p>
+<p class="text-[11px] font-mono uppercase text-outline">Concept Focused</p>
+</div>
+</div>
+</section>
+<!-- Teaching Approach Section -->
+<section class="max-w-container_max mx-auto px-margin_mobile md:px-lg mb-xl reveal">
+<div class="text-center mb-lg">
+<h2 class="font-display text-headline-md mb-xs">Teaching Approach</h2>
+<p class="text-on-surface-variant">A systematic 6-step flow for mastering Mathematics.</p>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-md">
+<div class="flex items-start gap-md p-md bg-white border border-outline-variant/30 rounded-xl hover-lift">
+<div class="w-10 h-10 rounded-full bg-secondary/10 flex items-center justify-center shrink-0">
+<span class="font-bold text-secondary">1</span>
+</div>
+<div>
+<h4 class="font-bold text-body-md mb-1">Understand the Concept</h4>
+<p class="text-xs text-on-surface-variant">Building visual and logical foundations first.</p>
+</div>
+</div>
+<div class="flex items-start gap-md p-md bg-white border border-outline-variant/30 rounded-xl hover-lift">
+<div class="w-10 h-10 rounded-full bg-secondary/10 flex items-center justify-center shrink-0">
+<span class="font-bold text-secondary">2</span>
+</div>
+<div>
+<h4 class="font-bold text-body-md mb-1">Classroom Examples</h4>
+<p class="text-xs text-on-surface-variant">Solving diverse problems together in real-time.</p>
+</div>
+</div>
+<div class="flex items-start gap-md p-md bg-white border border-outline-variant/30 rounded-xl hover-lift">
+<div class="w-10 h-10 rounded-full bg-secondary/10 flex items-center justify-center shrink-0">
+<span class="font-bold text-secondary">3</span>
+</div>
+<div>
+<h4 class="font-bold text-body-md mb-1">Practice Questions</h4>
+<p class="text-xs text-on-surface-variant">Independent solving of carefully graded difficulty.</p>
+</div>
+</div>
+<div class="flex items-start gap-md p-md bg-white border border-outline-variant/30 rounded-xl hover-lift">
+<div class="w-10 h-10 rounded-full bg-secondary/10 flex items-center justify-center shrink-0">
+<span class="font-bold text-secondary">4</span>
+</div>
+<div>
+<h4 class="font-bold text-body-md mb-1">Homework &amp; Worksheets</h4>
+<p class="text-xs text-on-surface-variant">Reinforcing classroom learning daily.</p>
+</div>
+</div>
+<div class="flex items-start gap-md p-md bg-white border border-outline-variant/30 rounded-xl hover-lift">
+<div class="w-10 h-10 rounded-full bg-secondary/10 flex items-center justify-center shrink-0">
+<span class="font-bold text-secondary">5</span>
+</div>
+<div>
+<h4 class="font-bold text-body-md mb-1">Weekly Assessment</h4>
+<p class="text-xs text-on-surface-variant">Regular testing to identify and bridge gaps.</p>
+</div>
+</div>
+<div class="flex items-start gap-md p-md bg-white border border-outline-variant/30 rounded-xl hover-lift">
+<div class="w-10 h-10 rounded-full bg-secondary/10 flex items-center justify-center shrink-0">
+<span class="font-bold text-secondary">6</span>
+</div>
+<div>
+<h4 class="font-bold text-body-md mb-1">Performance Review</h4>
+<p class="text-xs text-on-surface-variant">Analyzing growth and refining study plans.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Teaching Philosophy Section -->
+<section class="max-w-container_max mx-auto px-margin_mobile md:px-lg mb-xl py-xl bg-primary-container rounded-xl text-on-primary reveal">
+<div class="text-center mb-xl">
+<h2 class="font-display text-headline-md mb-xs">Teaching Philosophy</h2>
+<p class="text-on-primary-container/80 max-w-xl mx-auto">A structured path to mathematical mastery designed for results.</p>
+</div>
+<div class="relative grid grid-cols-1 md:grid-cols-4 gap-lg timeline-container">
+<!-- Step 1 -->
+<div class="step-card flex flex-col items-center text-center group">
+<div class="step-icon w-16 h-16 rounded-2xl bg-secondary flex items-center justify-center mb-md transition-transform duration-300">
+<span class="material-symbols-outlined text-3xl">lightbulb</span>
+</div>
+<h4 class="font-bold mb-xs">Understand First</h4>
+<p class="text-sm text-on-primary-container leading-relaxed">Build strong concepts before memorization.</p>
+<div class="hidden md:block absolute top-8 left-[22%] w-[15%] h-[2px] bg-outline-variant/20 overflow-hidden"><div class="timeline-line h-full bg-secondary"></div></div>
+</div>
+<!-- Step 2 -->
+<div class="step-card flex flex-col items-center text-center group">
+<div class="step-icon w-16 h-16 rounded-2xl bg-secondary flex items-center justify-center mb-md transition-transform duration-300">
+<span class="material-symbols-outlined text-3xl">edit_note</span>
+</div>
+<h4 class="font-bold mb-xs">Practice Regularly</h4>
+<p class="text-sm text-on-primary-container leading-relaxed">Solve carefully selected questions with increasing difficulty.</p>
+<div class="hidden md:block absolute top-8 left-[47%] w-[15%] h-[2px] bg-outline-variant/20 overflow-hidden"><div class="timeline-line h-full bg-secondary"></div></div>
+</div>
+<!-- Step 3 -->
+<div class="step-card flex flex-col items-center text-center group">
+<div class="step-icon w-16 h-16 rounded-2xl bg-secondary flex items-center justify-center mb-md transition-transform duration-300">
+<span class="material-symbols-outlined text-3xl">troubleshoot</span>
+</div>
+<h4 class="font-bold mb-xs">Analyze Mistakes</h4>
+<p class="text-sm text-on-primary-container leading-relaxed">Identify weak areas and improve systematically.</p>
+<div class="hidden md:block absolute top-8 left-[72%] w-[15%] h-[2px] bg-outline-variant/20 overflow-hidden"><div class="timeline-line h-full bg-secondary"></div></div>
+</div>
+<!-- Step 4 -->
+<div class="step-card flex flex-col items-center text-center group">
+<div class="step-icon w-16 h-16 rounded-2xl bg-secondary flex items-center justify-center mb-md transition-transform duration-300">
+<span class="material-symbols-outlined text-3xl">verified</span>
+</div>
+<h4 class="font-bold mb-xs">Excel with Confidence</h4>
+<p class="text-sm text-on-primary-container leading-relaxed">Perform consistently in school and board examinations.</p>
+</div>
+</div>
+</section>
+<!-- Student Promise Section -->
+<section class="max-w-container_max mx-auto px-margin_mobile md:px-lg mb-xl reveal">
+<div class="flex flex-col md:flex-row gap-xl items-start">
+<div class="md:w-1/3">
+<h2 class="font-display text-headline-md mb-md">Our Student Promise</h2>
+<p class="text-on-surface-variant">We believe in a holistic learning environment where every student receives the attention they need to flourish.</p>
+</div>
+<div class="md:w-2/3 grid grid-cols-1 sm:grid-cols-2 gap-md">
+<div class="flex items-start gap-md p-md bg-white border border-outline-variant/30 rounded-lg hover-lift">
+<span class="material-symbols-outlined text-secondary">person</span>
+<div>
+<h4 class="font-bold text-sm mb-xs">Individual Attention</h4>
+<p class="text-xs text-on-surface-variant">Focused care for every student's learning pace.</p>
+</div>
+</div>
+<div class="flex items-start gap-md p-md bg-white border border-outline-variant/30 rounded-lg hover-lift">
+<span class="material-symbols-outlined text-secondary">auto_awesome</span>
+<div>
+<h4 class="font-bold text-sm mb-xs">Concept-Based Learning</h4>
+<p class="text-xs text-on-surface-variant">Going beyond rote learning for long-term retention.</p>
+</div>
+</div>
+<div class="flex items-start gap-md p-md bg-white border border-outline-variant/30 rounded-lg hover-lift">
+<span class="material-symbols-outlined text-secondary">assignment</span>
+<div>
+<h4 class="font-bold text-sm mb-xs">Weekly Practice Tests</h4>
+<p class="text-xs text-on-surface-variant">Regular assessments to track growth.</p>
+</div>
+</div>
+<div class="flex items-start gap-md p-md bg-white border border-outline-variant/30 rounded-lg hover-lift">
+<span class="material-symbols-outlined text-secondary">contact_support</span>
+<div>
+<h4 class="font-bold text-sm mb-xs">Personalized Doubt Support</h4>
+<p class="text-xs text-on-surface-variant">Dedicated time to resolve every query.</p>
+</div>
+</div>
+<div class="flex items-start gap-md p-md bg-white border border-outline-variant/30 rounded-lg hover-lift">
+<span class="material-symbols-outlined text-secondary">history_edu</span>
+<div>
+<h4 class="font-bold text-sm mb-xs">Structured Revision</h4>
+<p class="text-xs text-on-surface-variant">Systematic recap of important topics.</p>
+</div>
+</div>
+<div class="flex items-start gap-md p-md bg-white border border-outline-variant/30 rounded-lg hover-lift">
+<span class="material-symbols-outlined text-secondary">notifications_active</span>
+<div>
+<h4 class="font-bold text-sm mb-xs">Parent Progress Updates</h4>
+<p class="text-xs text-on-surface-variant">Regular feedback for Home Tuition students.</p>
+</div>
+</div>
+<div class="flex items-start gap-md p-md bg-white border border-outline-variant/30 rounded-lg hover-lift">
+<span class="material-symbols-outlined text-secondary">school</span>
+<div>
+<h4 class="font-bold text-sm mb-xs">Board Exam Preparation</h4>
+<p class="text-xs text-on-surface-variant">Strategic approach to scoring high.</p>
+</div>
+</div>
+<div class="flex items-start gap-md p-md bg-white border border-outline-variant/30 rounded-lg hover-lift">
+<span class="material-symbols-outlined text-secondary">devices</span>
+<div>
+<h4 class="font-bold text-sm mb-xs">Flexible Learning Modes</h4>
+<p class="text-xs text-on-surface-variant">Choose between online and home tuition.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Who Should Join Section -->
+<section class="max-w-container_max mx-auto px-margin_mobile md:px-lg mb-xl reveal">
+<div class="bg-surface-container-high rounded-xl p-lg md:p-xl">
+<h2 class="font-display text-headline-md mb-md text-center">Who Should Join?</h2>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-md">
+<div class="bg-white/50 p-md rounded-lg flex items-center gap-sm">
+<span class="material-symbols-outlined text-error">trending_down</span>
+<span class="text-sm font-medium">Students struggling with Mathematics</span>
+</div>
+<div class="bg-white/50 p-md rounded-lg flex items-center gap-sm">
+<span class="material-symbols-outlined text-secondary">draw</span>
+<span class="text-sm font-medium">Students preparing for Board Exams</span>
+</div>
+<div class="bg-white/50 p-md rounded-lg flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary">psychology</span>
+<span class="text-sm font-medium">Students who want stronger concepts</span>
+</div>
+<div class="bg-white/50 p-md rounded-lg flex items-center gap-sm">
+<span class="material-symbols-outlined text-secondary">diversity_3</span>
+<span class="text-sm font-medium">Looking for one-to-one guidance</span>
+</div>
+<div class="bg-white/50 p-md rounded-lg flex items-center gap-sm">
+<span class="material-symbols-outlined text-secondary">rocket_launch</span>
+<span class="text-sm font-medium">Aiming to improve confidence</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Teaching Modes Section -->
+<section class="max-w-container_max mx-auto px-margin_mobile md:px-lg mb-xl reveal">
+<div class="text-center mb-lg">
+<h2 class="font-display text-headline-md mb-xs">Teaching Modes</h2>
+<p class="text-on-surface-variant">Pick the mode that suits your learning style best.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-lg">
+<div class="bg-white border border-outline-variant/30 rounded-xl p-lg flex flex-col hover-lift">
+<div class="w-12 h-12 bg-secondary/10 rounded-full flex items-center justify-center mb-md">
+<span class="material-symbols-outlined text-secondary">laptop_chromebook</span>
+</div>
+<h3 class="font-display text-headline-md mb-md">Online Classes</h3>
+<ul class="space-y-sm mb-xl flex-grow">
+<li class="flex items-center gap-xs text-sm"><span class="material-symbols-outlined text-secondary text-base">check_circle</span> Live Interactive Classes</li>
+<li class="flex items-center gap-xs text-sm"><span class="material-symbols-outlined text-secondary text-base">check_circle</span> Weekly Tests</li>
+<li class="flex items-center gap-xs text-sm"><span class="material-symbols-outlined text-secondary text-base">check_circle</span> Recorded Sessions</li>
+<li class="flex items-center gap-xs text-sm"><span class="material-symbols-outlined text-secondary text-base">check_circle</span> Digital Notes</li>
+<li class="flex items-center gap-xs text-sm"><span class="material-symbols-outlined text-secondary text-base">check_circle</span> Doubt Sessions</li>
+</ul>
+<a href="course.html" class="w-full text-center block bg-secondary text-on-secondary py-md rounded-lg font-bold hover:opacity-90">Explore Courses</a>
+</div>
+<div class="bg-white border border-outline-variant/30 rounded-xl p-lg flex flex-col hover-lift">
+<div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mb-md">
+<span class="material-symbols-outlined text-primary">home</span>
+</div>
+<h3 class="font-display text-headline-md mb-md">Personalized Home Tuition</h3>
+<ul class="space-y-sm mb-xl flex-grow">
+<li class="flex items-center gap-xs text-sm"><span class="material-symbols-outlined text-primary text-base">check_circle</span> One-to-One Teaching</li>
+<li class="flex items-center gap-xs text-sm"><span class="material-symbols-outlined text-primary text-base">check_circle</span> Flexible Schedule</li>
+<li class="flex items-center gap-xs text-sm"><span class="material-symbols-outlined text-primary text-base">check_circle</span> Home Visits</li>
+<li class="flex items-center gap-xs text-sm"><span class="material-symbols-outlined text-primary text-base">check_circle</span> Parent Updates</li>
+<li class="flex items-center gap-xs text-sm"><span class="material-symbols-outlined text-primary text-base">check_circle</span> Customized Study Plan</li>
+</ul>
+<a href="https://wa.me/918102905941?text=Hello%20Vision%20IQ,%20I%20am%20interested%20in%20Home%20Tuition.%20Please%20share%20the%20details." class="w-full text-center block border-2 border-primary text-primary py-md rounded-lg font-bold hover:bg-primary hover:text-on-primary transition-all">Get Quotation</a>
+</div>
+</div>
+</section>
+<!-- Growing with Vision IQ Section -->
+<section class="max-w-container_max mx-auto px-margin_mobile md:px-lg mb-xl reveal">
+<div class="bg-surface-container-low rounded-xl p-lg md:p-xl border border-outline-variant/20">
+<div class="max-w-3xl">
+<span class="font-mono text-[10px] text-outline uppercase tracking-widest mb-xs block">Growing with Vision IQ</span>
+<h2 class="font-display text-headline-md mb-md">Our Journey is Just Beginning</h2>
+<p class="text-on-surface-variant mb-md leading-relaxed">Vision IQ has started its journey with Mathematics under the guidance of Amrit Sir. As we grow, we plan to introduce experienced faculty members for Physics, Chemistry, Biology, English, and other subjects while maintaining the same commitment to quality education.</p>
+<div class="flex flex-wrap gap-xs">
+<span class="text-[10px] font-mono text-outline-variant">#PhysicsComingSoon</span>
+<span class="text-[10px] font-mono text-outline-variant">#ChemistryComingSoon</span>
+<span class="text-[10px] font-mono text-outline-variant">#BiologyComingSoon</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Final CTA Section -->
+<section class="max-w-container_max mx-auto px-margin_mobile md:px-lg mb-xl reveal">
+<div class="animated-gradient-cta rounded-2xl p-lg md:p-xl text-center text-on-primary shadow-xl">
+<h2 class="font-display text-headline-md md:text-headline-lg mb-md">Ready to Learn with Amrit Sir?</h2>
+<p class="text-on-primary/80 mb-xl max-w-2xl mx-auto font-body-lg">Join interactive Mathematics classes designed for students from Classes 9–12.</p>
+<div class="flex flex-col sm:flex-row gap-md justify-center">
+<a href="course.html" class="bg-white text-primary px-lg py-md rounded-full font-bold hover:bg-surface transition-all active:scale-95 shadow-lg text-center">Enroll Online</a>
+<a href="https://wa.me/918102905941?text=Hello%20Vision%20IQ,%20I%20am%20interested%20in%20Home%20Tuition.%20Please%20share%20the%20details." class="bg-transparent border-2 border-white/50 text-white px-lg py-md rounded-full font-bold hover:bg-white/10 transition-all active:scale-95 text-center">Book Home Tuition</a>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="relative border-t border-slate-800 text-white"
+style="background:linear-gradient(180deg,#020617 0%,#0B1120 45%,#111827 100%);">
+
+<div class="max-w-7xl mx-auto px-6 pt-20 pb-10">
+
+    <!-- Top Section: Brand + Link Columns -->
+    <div class="grid lg:grid-cols-4 md:grid-cols-2 gap-12 pb-16 border-b border-white/10">
+
+        <!-- Brand -->
+        <div class="lg:col-span-1">
+
+            <div class="flex items-center gap-3 mb-6">
+                <img src="WhatsApp Image 2026-07-09 at 08.21.05.jpeg"
+                     class="w-12 h-12 object-contain"
+                     alt="Vision IQ">
+
+                <div>
+                    <h2 class="text-xl font-bold leading-tight">Vision IQ</h2>
+                    <p class="text-[11px] text-slate-400 tracking-widest uppercase">
+                        See Smarter. Think Ahead.
+                    </p>
+                </div>
+            </div>
+
+            <p class="text-slate-300 text-sm leading-relaxed mb-8">
+                India's concept-based Mathematics learning platform helping students of Classes 9–12 excel through premium teaching, modern technology, and personalized mentoring.
+            </p>
+
+            <!-- Social -->
+            <div class="flex gap-3 mb-8">
+
+                <a href="https://www.instagram.com/thevisioniq?igsh=MW5yaTQ2cGF2ODNyOA=="
+                   aria-label="Instagram"
+                   class="footer-social-icon w-10 h-10 rounded-full bg-white/10 hover:bg-secondary hover:text-white transition flex items-center justify-center text-sm">
+                    <i class="fab fa-instagram"></i>
+                </a>
+
+                <a href="https://www.youtube.com/@TheVisionIQ"
+                   aria-label="YouTube"
+                   class="footer-social-icon w-10 h-10 rounded-full bg-white/10 hover:bg-red-600 hover:text-white transition flex items-center justify-center text-sm">
+                    <i class="fab fa-youtube"></i>
+                </a>
+
+                <a href="https://t.me/thevisioniq"
+                   aria-label="Telegram"
+                   class="footer-social-icon w-10 h-10 rounded-full bg-white/10 hover:bg-blue-500 hover:text-white transition flex items-center justify-center text-sm">
+                    <i class="fab fa-telegram"></i>
+                </a>
+
+                <a href="https://wa.me/918102905941?text=Hello%20Vision%20IQ,%20I%20am%20interested%20in%20Home%20Tuition.%20Please%20share%20the%20details."
+                   aria-label="WhatsApp"
+                   class="footer-social-icon w-10 h-10 rounded-full bg-white/10 hover:bg-green-500 hover:text-white transition flex items-center justify-center text-sm">
+                    <i class="fab fa-whatsapp"></i>
+                </a>
+
+            </div>
+
+            <!-- CTA -->
+            <div class="flex flex-col gap-3">
+
+                <a href="https://whatsapp.com/channel/0029VbDVsNJKAwEd9ovTyH3M"
+                   class="bg-green-500 hover:bg-green-600 text-white rounded-xl py-3 text-center text-sm font-semibold transition">
+                    Join WhatsApp Channel
+                </a>
+
+                <a href="https://t.me/thevisioniq"
+                   class="bg-blue-500 hover:bg-blue-600 text-white rounded-xl py-3 text-center text-sm font-semibold transition">
+                    Join Telegram
+                </a>
+
+            </div>
+
+        </div>
+
+        <!-- Programs -->
+        <div>
+            <h3 class="text-sm font-bold uppercase tracking-widest text-slate-400 mb-6">
+                Programs
+            </h3>
+            <ul class="space-y-3 text-slate-300 text-sm">
+                <li><a href="course.html" class="hover:text-secondary transition">Class 9 Mathematics</a></li>
+                <li><a href="course.html" class="hover:text-secondary transition">Class 10 Mathematics</a></li>
+                <li><a href="course.html" class="hover:text-secondary transition">Class 11 Mathematics</a></li>
+                <li><a href="course.html" class="hover:text-secondary transition">Class 12 Mathematics</a></li>
+                <li><a href="course.html" class="hover:text-secondary transition">Crash Course</a></li>
+                <li><a href="course.html" class="hover:text-secondary transition">Home Tuition</a></li>
+            </ul>
+        </div>
+
+        <!-- Resources -->
+        <div>
+            <h3 class="text-sm font-bold uppercase tracking-widest text-slate-400 mb-6">
+                Resources
+            </h3>
+            <ul class="space-y-3 text-slate-300 text-sm">
+                <li><a href="resource.html" class="hover:text-secondary transition">Study Materials</a></li>
+                <li><a href="resource.html" class="hover:text-secondary transition">Previous Year Papers</a></li>
+                <li><a href="resource.html" class="hover:text-secondary transition">Formula Notes</a></li>
+                <li><a href="resource.html" class="hover:text-secondary transition">Sample Papers</a></li>
+                <li><a href="resource.html" class="hover:text-secondary transition">Blogs</a></li>
+                <li><a href="resource.html" class="hover:text-secondary transition">FAQs</a></li>
+            </ul>
+        </div>
+
+        <!-- Support -->
+        <div>
+            <h3 class="text-sm font-bold uppercase tracking-widest text-slate-400 mb-6">
+                Support
+            </h3>
+            <ul class="space-y-3 text-slate-300 text-sm">
+                <li><a href="support.html" class="hover:text-secondary transition">Contact Us</a></li>
+                <li><a href="course.html" class="hover:text-secondary transition">Admissions</a></li>
+                <li><a href="support.html" class="hover:text-secondary transition">Scholarships</a></li>
+                <li><a href="refund.html" class="hover:text-secondary transition">Refund Policy</a></li>
+                <li><a href="support.html" class="hover:text-secondary transition">Help Center</a></li>
+                <li><a href="support.html" class="hover:text-secondary transition">Technical Support</a></li>
+            </ul>
+        </div>
+
+    </div>
+
+    <!-- ========================= -->
+    <!-- Statistics Section -->
+    <!-- ========================= -->
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 py-16 border-b border-white/10">
+
+        <div class="footer-stat-card bg-white/5 border border-white/10 rounded-2xl p-8 text-center">
+            <h2 class="text-4xl font-extrabold text-secondary">5000+</h2>
+            <p class="text-slate-300 mt-2 uppercase tracking-wider text-xs">Students</p>
+        </div>
+
+        <div class="footer-stat-card bg-white/5 border border-white/10 rounded-2xl p-8 text-center">
+            <h2 class="text-4xl font-extrabold text-secondary">98%</h2>
+            <p class="text-slate-300 mt-2 uppercase tracking-wider text-xs">Board Result</p>
+        </div>
+
+        <div class="footer-stat-card bg-white/5 border border-white/10 rounded-2xl p-8 text-center">
+            <h2 class="text-4xl font-extrabold text-secondary">24×7</h2>
+            <p class="text-slate-300 mt-2 uppercase tracking-wider text-xs">Support</p>
+        </div>
+
+        <div class="footer-stat-card bg-white/5 border border-white/10 rounded-2xl p-8 text-center">
+            <h2 class="text-4xl font-extrabold text-secondary">Daily</h2>
+            <p class="text-slate-300 mt-2 uppercase tracking-wider text-xs">Resources</p>
+        </div>
+
+    </div>
+
+    <!-- ========================= -->
+    <!-- Contact Section -->
+    <!-- ========================= -->
+    <div class="grid md:grid-cols-4 gap-10 py-16 border-b border-white/10">
+
+        <div>
+            <h3 class="text-sm font-bold uppercase tracking-widest text-slate-400 mb-6">
+                Contact
+            </h3>
+            <div class="space-y-4 text-slate-300 text-sm">
+                <p class="flex items-center gap-3">
+                    <span class="material-symbols-outlined text-secondary text-lg">location_on</span>
+                    Delhi NCR, India
+                </p>
+                <p class="flex items-center gap-3">
+                    <span class="material-symbols-outlined text-secondary text-lg">call</span>
+                    +91 81029 05941
+                </p>
+                <p class="flex items-center gap-3">
+                    <span class="material-symbols-outlined text-secondary text-lg">mail</span>
+                    support@thevisioniq.in
+                </p>
+                <p class="flex items-start gap-3">
+                    <span class="material-symbols-outlined text-secondary text-lg">schedule</span>
+                    <span>Mon – Sat<br>9:00 AM – 8:00 PM</span>
+                </p>
+            </div>
+        </div>
+
+        <div>
+            <h3 class="text-sm font-bold uppercase tracking-widest text-slate-400 mb-6">
+                Student Support
+            </h3>
+            <ul class="space-y-3 text-slate-300 text-sm">
+                <li><a href="course.html" class="hover:text-secondary transition">Admissions</a></li>
+                <li><a href="support.html" class="hover:text-secondary transition">Fee Support</a></li>
+                <li><a href="course.html" class="hover:text-secondary transition">Home Tuition</a></li>
+                <li><a href="support.html" class="hover:text-secondary transition">Academic Help</a></li>
+                <li><a href="support.html" class="hover:text-secondary transition">Technical Support</a></li>
+            </ul>
+        </div>
+
+        <div>
+            <h3 class="text-sm font-bold uppercase tracking-widest text-slate-400 mb-6">
+                Follow Us
+            </h3>
+            <ul class="space-y-3 text-slate-300 text-sm">
+                <li><a href="https://www.instagram.com/thevisioniq?igsh=MW5yaTQ2cGF2ODNyOA==" class="hover:text-secondary transition">Instagram</a></li>
+                <li><a href="https://www.youtube.com/@TheVisionIQ" class="hover:text-secondary transition">YouTube</a></li>
+                <li><a href="https://t.me/thevisioniq" class="hover:text-secondary transition">Telegram</a></li>
+                <li><a href="https://whatsapp.com/channel/0029VbDVsNJKAwEd9ovTyH3M" class="hover:text-secondary transition">WhatsApp Channel</a></li>
+                <li><a href="https://www.linkedin.com/in/vision-iq-462111421?utm_source=share_via&utm_content=profile&utm_medium=member_android" class="hover:text-secondary transition">LinkedIn</a></li>
+            </ul>
+        </div>
+
+        <div>
+            <div class="bg-gradient-to-br from-indigo-600 via-blue-600 to-violet-600 rounded-2xl text-white p-7 shadow-xl border border-white/10">
+                <h3 class="text-xl font-bold mb-3">
+                    Stay Connected
+                </h3>
+                <p class="leading-relaxed text-sm text-gray-200 mb-6">
+                    Get study materials, exam updates, and exclusive resources directly on your WhatsApp.
+                </p>
+                <a href="https://whatsapp.com/channel/0029VbDVsNJKAwEd9ovTyH3M"
+                   class="inline-flex items-center justify-center gap-2 w-full text-center bg-white text-secondary font-bold text-sm py-3 rounded-xl hover:bg-white/90 transition">
+                    Join Now
+                    <span class="material-symbols-outlined text-base">arrow_forward</span>
+                </a>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ========================= -->
+    <!-- Legal Links -->
+    <!-- ========================= -->
+    <div class="flex flex-wrap justify-center gap-x-8 gap-y-3 text-slate-400 text-sm pt-10">
+        <a href="privacy.html" class="hover:text-secondary transition">Privacy Policy</a>
+        <a href="term.html" class="hover:text-secondary transition">Terms &amp; Conditions</a>
+        <a href="refund.html" class="hover:text-secondary transition">Refund Policy</a>
+        <a href="disclaimer.html" class="hover:text-secondary transition">Disclaimer</a>
+        <a href="sitemap.xml" class="hover:text-secondary transition">Sitemap</a>
+    </div>
+
+    <!-- ========================= -->
+    <!-- Copyright -->
+    <!-- ========================= -->
+    <div class="mt-8 pt-8 border-t border-white/10">
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-400 text-center sm:text-left">
+            <p>
+                © 2026 <span class="font-semibold text-white">Vision IQ EdTech</span>. All Rights Reserved.
+            </p>
+            <p>
+                Designed &amp; Developed by
+                <a href="https://creatorboltahai.in"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="text-red-500 font-semibold hover:text-red-400 hover:underline transition-colors">
+                    Creator Bolta Hai
+                </a>
+            </p>
+        </div>
+    </div>
+
+</div>
+
+</footer>
+<script>
+    function toggleDrawer() {
+        const drawer = document.getElementById('main-drawer');
+        const overlay = document.getElementById('drawer-overlay');
+        const isVisible = !drawer.classList.contains('translate-x-full');
+
+        if (isVisible) {
+            drawer.classList.add('translate-x-full');
+            overlay.classList.add('hidden');
+        } else {
+            drawer.classList.remove('translate-x-full');
+            overlay.classList.remove('hidden');
+        }
+    }
+
+    // Scroll Reveal Intersection Observer
+    const observerOptions = {
+        threshold: 0.1
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('active');
+
+                // Start counter animation if the stats section is revealed
+                const counters = entry.target.querySelectorAll('.counter');
+                counters.forEach(counter => {
+                    const target = +counter.getAttribute('data-target');
+
+                    const updateCount = () => {
+                        const current = +counter.innerText;
+                        if (current < target) {
+                            counter.innerText = Math.ceil(current + 1);
+                            setTimeout(updateCount, 40);
+                        } else {
+                            counter.innerText = target;
+                        }
+                    };
+                    updateCount();
+                });
+            }
+        });
+    }, observerOptions);
+
+    document.querySelectorAll('.reveal, .timeline-container').forEach(el => observer.observe(el));
+</script>
+</body></html>
